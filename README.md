@@ -8,3 +8,42 @@
 6. Для стилізації використовуй tailwind.
 
 Результат має бути створено стільки файлів з розширенням jsonl скільки є mdx файлів в папці dataset/next-js-docs. Кожен цей файл має містити дані для fine tuning на основі інформації з mdx файлу. Деякі jsonl файли вже були створені, не замінюй їх. Не добавляй пусті рядки в jsonl файлах
+
+## Запуск finetuning
+1. записати датасет в інший формат
+cd dataset && python preprocess_data.py
+
+
+
+# Utils script
+
+### count_tokens.py
+Usage:
+```sh
+python utils/count_tokens.py path/to/your/file.jsonl
+
+# Examples
+python utils/count_tokens.py dataset/next-js-dataset.jsonl
+python utils/count_tokens.py temp/train.jsonl
+
+# Get help
+python utils/count_tokens.py --help
+```
+
+
+### compare_files.py
+Usage:
+```sh
+# Basic usage - compare two directories
+python utils/compare_files.py dir1 dir2
+
+# Examples
+python utils/compare_files.py dataset/jsonl dataset/next-js-docs
+python utils/compare_files.py temp/ folder1/
+
+# Save results to a file
+python utils/compare_files.py dataset/jsonl dataset/next-js-docs -o results.txt
+
+# Get help
+python utils/compare_files.py --help
+```
