@@ -110,17 +110,17 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
-  python count_tokens.py dataset/next-js-dataset.jsonl
-  python count_tokens.py temp/train.jsonl
-  python count_tokens.py --help
+  python utils/count_tokens.py dataset/next-js-dataset.jsonl
+  python utils/count_tokens.py temp/train.jsonl
+  python utils/count_tokens.py --help
         """
     )
-    
+
     parser.add_argument(
         'file_path',
         help='Path to the JSONL file to analyze'
     )
-    
+
     args = parser.parse_args()
     file_path = args.file_path
 
@@ -129,7 +129,7 @@ Examples:
         print(f"File {file_path} not found!")
         print("Make sure the file exists and the path is correct.")
         sys.exit(1)
-    
+
     # Check if file has .jsonl extension
     if not file_path.endswith('.jsonl'):
         print(f"Warning: File {file_path} doesn't have .jsonl extension")
@@ -137,7 +137,7 @@ Examples:
         if response.lower() != 'y':
             print("Analysis cancelled.")
             sys.exit(0)
-    
+
     analyze_tokens_in_jsonl(file_path)
 
 if __name__ == "__main__":
