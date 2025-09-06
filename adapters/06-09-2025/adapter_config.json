@@ -1,0 +1,41 @@
+{
+    "adapter_path": "./adapters/06-09-2025",
+    "alpha": 64,
+    "batch_size": 8,
+    "config": "./config.yaml",
+    "data": "./temp",
+    "fine_tune_type": "lora",
+    "grad_checkpoint": true,
+    "iters": 240,
+    "learning_rate": 1e-05,
+    "lora_layers": 16,
+    "lora_parameters": {
+        "rank": 8,
+        "dropout": 0.0,
+        "scale": 20.0
+    },
+    "lr_schedule": null,
+    "mask_prompt": false,
+    "max_seq_length": 4400,
+    "model": "mlx-community/Devstral-Small-2507-4bit",
+    "num_layers": 16,
+    "optimizer": "adam",
+    "optimizer_config": {
+        "adam": {},
+        "adamw": {},
+        "muon": {},
+        "sgd": {},
+        "adafactor": {}
+    },
+    "rank": 32,
+    "resume_adapter_file": null,
+    "save_every": 120,
+    "seed": 0,
+    "steps_per_eval": 60,
+    "steps_per_report": 10,
+    "test": false,
+    "test_batches": 25,
+    "train": true,
+    "val_batches": 25,
+    "wandb": "mlx-finetune-lab"
+}
