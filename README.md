@@ -23,6 +23,8 @@ This project is designed to:
    # Edit .env to set your preferred model
    ```
 
+`WANDB_API_KEY` env variable is a key for https://wandb.ai service which allows to send and monitor all logs related to training process. It is optional, QLoRA training  will work withot wandb key.
+
 3. **Run training:**
    ```bash
    python run_training.py

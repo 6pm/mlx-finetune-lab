@@ -1,3 +1,6 @@
+from dotenv import load_dotenv
+load_dotenv()
+
 import subprocess
 from datetime import datetime
 import time
@@ -7,6 +10,10 @@ import os
 MODEL_NAME = os.getenv("MODEL_NAME", "mlx-community/Devstral-Small-2507-4bit")  # Base model to fine-tune (can be overridden via environment variable)
 DATA_PATH = "./temp"  # Path to the dataset directory containing train.jsonl and valid.jsonl files
 CONFIG_FILE = "./config.yaml"  # LoRA configuration file with hyperparameters and training settings
+
+# enable/disable Weights & Biases logging ---
+WANDB_API_KEY = os.getenv("WANDB_API_KEY", None)
+WANDB_PROJECT_NAME = "mlx-finetune-lab"
 
 # Generate adapter output path with current date for organization
 # Format: ./adapters/DD-MM-YYYY (e.g., ./adapters/31-08-2025)
@@ -27,6 +34,11 @@ def run_training():
         "--adapter-path", ADAPTER_PATH,     # Output path for the adapter
         "--config", CONFIG_FILE             # LoRA configuration file
     ]
+
+     # enable wandb for logging when key is added to .env
+    if WANDB_API_KEY:
+        command.extend(["--wandb", WANDB_PROJECT_NAME])
+        print("📊 Weights & Biases logging is enabled.")
 
     print("🚀 Starting fine-tuning with the following command:")
     print(' '.join(command))
